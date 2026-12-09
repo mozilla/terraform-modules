@@ -108,9 +108,9 @@ resource "google_logging_linked_dataset" "default_linked_dataset" {
   ]
 }
 
-resource "google_logging_project_sink" "maintenance" {
+resource "google_logging_project_sink" "maintenance_activity_log" {
   name        = "include-maintenance-log-sink"
-  description = "Include maintenance activity logs, dropped without explicit inclusion"
+  description = "Include maintenance activity logs for memorystore, looker, and apigee. These are dropped without explicit inclusion."
   project     = local.project_id
   destination = "logging.googleapis.com/${google_logging_project_bucket_config.project.id}"
   filter      = "LOG_ID(\"maintenance.googleapis.com/activity_log\")"
