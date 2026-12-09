@@ -107,3 +107,11 @@ resource "google_logging_linked_dataset" "default_linked_dataset" {
     time_sleep.wait_60_seconds
   ]
 }
+
+resource "google_logging_project_sink" "maintenance" {
+  name        = "include-maintenance-log-sink"
+  description = "Include maintenance activity logs, dropped without explicit inclusion"
+  project     = local.project_id
+  destination = "logging.googleapis.com/${google_logging_project_bucket_config.project.id}"
+  filter      = "LOG_ID(\"maintenance.googleapis.com/activity_log\")"
+}
