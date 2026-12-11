@@ -12,6 +12,8 @@ resource "fastly_service_vcl" "default" {
   activate = !var.stage
   stage    = var.stage
 
+  http3 = var.http3
+
   product_enablement {
     brotli_compression = var.brotli_compression
     bot_management {
