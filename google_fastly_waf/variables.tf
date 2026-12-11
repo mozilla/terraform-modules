@@ -293,3 +293,9 @@ variable "brotli_compression" {
   default     = true
   description = "Enable brotli compression or not"
 }
+
+variable "http3" {
+  type        = bool
+  default     = false
+  description = "Offer HTTP/3 (QUIC) to clients: Fastly advertises it in the `Alt-Svc` response header, and clients use it for later connections. The service's domains need a TLS configuration that includes HTTP/3."
+}
