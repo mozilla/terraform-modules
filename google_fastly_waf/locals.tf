@@ -1,4 +1,9 @@
 locals {
+  log_sample_statement = (
+    var.log_always_condition == ""
+    ? "randombool(${var.log_sampling_percent},100)"
+    : "randombool(${var.log_sampling_percent},100) || (${var.log_always_condition})"
+  )
   waf_bypass_snippet = {
     content  = "set req.http.x-sigsci-no-inspection = \"debug_bypass\";"
     name     = "bypass_ngwaf"
