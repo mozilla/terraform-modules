@@ -294,6 +294,12 @@ variable "node_pools_guest_accelerator" {
   }
 }
 
+variable "node_pools_sandbox_enabled" {
+  description = "Map containing node pools with GKE Sandbox (gVisor) enabled. Each node pool's name is the key. Can only be set at pool creation; changing it replaces the pool."
+  type        = map(bool)
+  default     = {}
+}
+
 variable "node_pools_spot_enabled" {
   description = "Map containing node pools spot enabled. Each node pool's name is the key. See locals.tf for defaults."
   type        = map(bool)

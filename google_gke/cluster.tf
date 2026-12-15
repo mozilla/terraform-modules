@@ -324,6 +324,14 @@ resource "google_container_node_pool" "pools" {
 
     spot = local.node_pools_spot_enabled[each.key]
 
+    dynamic "sandbox_config" {
+      for_each = local.node_pools_sandbox_enabled[each.key] ? [1] : []
+
+      content {
+        sandbox_type = "gvisor"
+      }
+    }
+
     dynamic "shielded_instance_config" {
       for_each = local.node_pools_shielded_instance_config[each.key] != null ? [local.node_pools_shielded_instance_config[each.key]] : []
 
