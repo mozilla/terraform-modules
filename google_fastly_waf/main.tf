@@ -232,7 +232,7 @@ resource "fastly_service_vcl" "default" {
     for_each = var.log_sampling_enabled ? { "enabled" = true } : {}
     content {
       name      = local.log_sample_name
-      statement = "randombool(${var.log_sampling_percent},100)"
+      statement = local.log_sample_statement
       type      = "RESPONSE"
     }
   }

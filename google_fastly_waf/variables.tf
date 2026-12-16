@@ -112,6 +112,12 @@ variable "log_sampling_enabled" {
   default = false
 }
 
+variable "log_always_condition" {
+  type        = string
+  default     = ""
+  description = "Fastly VCL expression. When log sampling is enabled, requests matching it are always logged, on top of the sampled ones (e.g. `resp.status >= 400`)."
+}
+
 variable "extra_log_fields" {
   type = list(object({
     name        = string
