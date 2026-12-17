@@ -45,6 +45,7 @@ resource "fastly_service_vcl" "default" {
       "application/json",
       "application/geo+json",
       "application/wasm",
+      "application/x-protobuf",
       "application/vnd.ms-fontobject",
       "application/x-font-opentype",
       "application/x-font-truetype",
