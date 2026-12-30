@@ -14,8 +14,7 @@ resource "fastly_service_vcl" "default" {
 
   http3 = var.http3
 
-  # null rather than false, so upgrading the module doesn't show a change on every existing service
-  force_destroy = var.force_destroy ? true : null
+  force_destroy = var.force_destroy
 
   product_enablement {
     brotli_compression = var.brotli_compression

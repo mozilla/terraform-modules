@@ -308,6 +308,6 @@ variable "http3" {
 
 variable "force_destroy" {
   type        = bool
-  default     = false
+  default     = null
   description = "Let Terraform destroy the Fastly service while it has an active version, and its TLS subscription while it has active domains. To decommission a service, apply this as `true` before removing the module. Warning: with this set, removing the module takes the service offline."
 }
