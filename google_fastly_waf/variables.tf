@@ -305,3 +305,9 @@ variable "http3" {
   default     = false
   description = "Offer HTTP/3 (QUIC) to clients: Fastly advertises it in the `Alt-Svc` response header, and clients use it for later connections. The service's domains need a TLS configuration that includes HTTP/3."
 }
+
+variable "force_destroy" {
+  type        = bool
+  default     = null
+  description = "Let Terraform destroy the Fastly service while it has an active version, and its TLS subscription while it has active domains. To decommission a service, apply this as `true` before removing the module. Warning: with this set, removing the module takes the service offline."
+}

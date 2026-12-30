@@ -14,6 +14,8 @@ resource "fastly_service_vcl" "default" {
 
   http3 = var.http3
 
+  force_destroy = var.force_destroy
+
   product_enablement {
     brotli_compression = var.brotli_compression
     bot_management {
