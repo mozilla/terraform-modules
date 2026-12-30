@@ -38,6 +38,7 @@ jobs:
     - name: Install terraform
       uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd #v3
       with:
+        terraform_version: "1.17.3"
         terraform_wrapper: false
 
     - id: terraform-checks
