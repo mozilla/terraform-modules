@@ -14,5 +14,11 @@ resource "pagerduty_schedule" "schedule" {
     users                        = each.value.users
   }
 
+  # PagerDuty ignores team changes on existing schedules, so any diff here is permanent.
+  # https://github.com/PagerDuty/terraform-provider-pagerduty/issues/404
+  lifecycle {
+    ignore_changes = [teams]
+  }
+
   # Optional: tie schedules to the team if your PD setup wants that in naming/ownership conventions.
 }
