@@ -1,30 +1,30 @@
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.0.1
+    rev: 38b88246ccc552bffaaf54259d064beeee434539 # frozen: v4.0.1
     hooks:
       - id: trailing-whitespace
       - id: check-case-conflict
       - id: check-merge-conflict
       - id: check-executables-have-shebangs
   - repo: https://github.com/Yelp/detect-secrets
-    rev: v1.0.1
+    rev: 44fafb355e6244256634d84e7310c55a1e27171b # frozen: v1.0.1
     hooks:
       - id: detect-secrets
         args: ['--baseline', '.secrets.baseline']
         exclude: Pipfile.lock
   - repo: https://github.com/detailyang/pre-commit-shell
-    rev: v1.0.6
+    rev: 062f0b028ae65827e04f91c1e6738cfcbe9b337f # frozen: v1.0.6
     hooks:
       - id: shell-lint
   - repo: https://github.com/antonbabenko/pre-commit-terraform
-    rev: v1.57.0
+    rev: c5bcad45bba430466b4171978a9c3d58562d2bfb # frozen: v1.57.0
     hooks:
       - id: terraform_fmt
         exclude: \.terraform\/.*$
       - id: terraform_docs
   - repo: https://github.com/woodruffw/zizmor-pre-commit
     # Zizmor version.
-    rev: v1.5.2
+    rev: eceb361ada9e95f78db843bf214d5691568f5c36 # frozen: v1.5.2
     hooks:
       # Run the linter.
       - id: zizmor
