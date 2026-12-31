@@ -132,7 +132,9 @@ variable "syndicated_dataset_id" {
 variable "syndication_workgroup_ids" {
   type        = list(string)
   description = "Workgroup identifiers for service accounts that perform syndication."
-  # https://mozilla-hub.atlassian.net/browse/SVCSE-3005 - migrating from
+  # https://mozilla-hub.atlassian.net/browse/MZCLD-5531 - migrating from
   # Jenkins to Airflow for syndication. Once complete, update this default.
-  default = ["workgroup:dataplatform/jenkins"]
+  # dataservices-tf takes over from Jenkins once the target projects are applied
+  # by Spacelift, after which dataplatform/jenkins can be removed.
+  default = ["workgroup:dataplatform/jenkins", "workgroup:platform/dataservices-tf"]
 }
