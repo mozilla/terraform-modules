@@ -87,7 +87,7 @@ variable "access" {
         "roles/bigquery.dataOwner",
         "roles/bigquery.dataEditor",
         "roles/bigquery.dataViewer",
-      ], coalesce(a.role, ""))
+      ], a.role) if a.role != null # authorized views and datasets have no role
     ])
     error_message = "Use the BigQuery-specific dataset roles OWNER/WRITER/READER instead of roles/bigquery.dataOwner|dataEditor|dataViewer to avoid permadiffs. See https://docs.cloud.google.com/bigquery/docs/access-control-basic-roles#dataset-basic-roles. Custom roles are still allowed."
   }
