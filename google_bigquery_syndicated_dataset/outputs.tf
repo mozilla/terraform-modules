@@ -20,7 +20,7 @@ output "syndication_role_id" {
 
 output "syndication_service_accounts" {
   description = "The service account emails used for syndication."
-  # https://mozilla-hub.atlassian.net/browse/SVCSE-3005 - migrating from
+  # https://mozilla-hub.atlassian.net/browse/MZCLD-5531 - migrating from
   # Jenkins to Airflow for syndication.
   value = module.syndication_workgroup.service_accounts
 }
